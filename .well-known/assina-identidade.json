@@ -23,7 +23,14 @@
       "tipo": "https",
       "provedor": "github",
       "local": "https://thiagobcdev.github.io/.well-known/assina-identidade.json",
-      "publicadaEm": "2026-12-17T14:49:50.097Z"
+      "publicadaEm": "2026-12-17T15:28:40.095Z"
+    },
+    {
+      "id": "gitlab-pages",
+      "tipo": "https",
+      "provedor": "gitlab",
+      "local": "https://thiagobcdev.gitlab.io/.well-known/assina-identidade.json",
+      "publicadaEm": "2026-12-17T15:28:39.229Z"
     }
   ]
 }
