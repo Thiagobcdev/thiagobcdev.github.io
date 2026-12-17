@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiago Barreto Clemente — identidade assina</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }
+    code { background: #f2f2f2; padding: 0.1rem 0.25rem; border-radius: 4px; word-break: break-all; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem; text-align: left; vertical-align: top; }
+    .muted { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Thiago Barreto Clemente</h1>
+  <p class="muted">Identidade <code>assinatura/v1</code> &middot; <code>thiagobcdev</code></p>
+  <p>Site: <a href="https://thiagobcdev.github.io">https://thiagobcdev.github.io</a><br>E-mail: thiagobcdev@gmail.com</p>
+  <h2>Chaves</h2>
+  <table>
+    <thead><tr><th>id</th><th>status</th><th>fingerprint</th><th>criada em</th></tr></thead>
+    <tbody>
+<tr>
+      <td><code>k1</code></td>
+      <td>ativa</td>
+      <td><code>SHA256:Zsdbqzg6yTJI38PLMtTRVNEy453RyCHQEhpYooAVoAU=</code></td>
+      <td>2026-12-17T14:47:12.181Z</td>
+    </tr>
+    </tbody>
+  </table>
+  <h2>Ancoras</h2>
+  <ul><li><strong>github</strong> (https): <code>https://thiagobcdev.github.io/.well-known/assina-identidade.json</code></li></ul>
+  <h2>Verificacao</h2>
+  <p>Este site publica a identidade em <code>/.well-known/assina-identidade.json</code>.
+  A chave publica acima deve ter o mesmo fingerprint em pelo menos dois provedores independentes
+  (ou em DNS <code>TXT _assina.&lt;dominio&gt;</code> + HTTPS do dominio proprio).
+  A especificacao e os vetores de teste estao em <code>spec/</code> do projeto do kit.</p>
+</body>
+</html>

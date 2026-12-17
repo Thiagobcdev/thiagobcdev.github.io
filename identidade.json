@@ -1,0 +1,29 @@
+{
+  "spec": "assinatura/v1",
+  "autor": {
+    "id": "thiagobcdev",
+    "nome": "Thiago Barreto Clemente",
+    "site": "https://thiagobcdev.github.io",
+    "email": "thiagobcdev@gmail.com"
+  },
+  "chaves": [
+    {
+      "id": "k1",
+      "algoritmo": "ed25519",
+      "publica": "q+Uohyp5uTZCGGCxR+do2T/NyQw5rJdIYk+A8AJXCVk=",
+      "fingerprint": "SHA256:Zsdbqzg6yTJI38PLMtTRVNEy453RyCHQEhpYooAVoAU=",
+      "criadaEm": "2026-12-17T14:47:12.181Z",
+      "status": "ativa",
+      "revogadaEm": null
+    }
+  ],
+  "ancoras": [
+    {
+      "id": "github-pages",
+      "tipo": "https",
+      "provedor": "github",
+      "local": "https://thiagobcdev.github.io/.well-known/assina-identidade.json",
+      "publicadaEm": null
+    }
+  ]
+}
