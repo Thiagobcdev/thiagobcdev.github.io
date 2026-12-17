@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Verificador assina — assinatura/v1</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Verificador <code>assina</code></h1>
+      <p class="muted">Confere manifest <code>assinatura/v1</code>, assinatura Ed25519 (WebCrypto), hash do conteudo e ancoras de identidade (HTTPS/Git e DNS via DoH).</p>
+    </header>
+
+    <form id="form" autocomplete="off">
+      <label for="url">URL do site ou do manifest</label>
+      <input id="url" name="url" type="url" placeholder="https://meusite.com.br  ou  https://meusite.com.br/.well-known/assinatura.json">
+
+      <label for="manifest">Ou cole o manifest (<code>assinatura.json</code>)</label>
+      <textarea id="manifest" name="manifest" rows="7" placeholder="Opcional — use se o site bloquear CORS ou se quiser verificar apenas o manifest"></textarea>
+
+      <div class="row">
+        <label class="check"><input id="offline" type="checkbox"> Validar sem consultar ancoras (--offline)</label>
+        <button type="submit" id="submit">Verificar</button>
+      </div>
+    </form>
+
+    <section id="result" hidden aria-live="polite"></section>
+
+    <details id="manual">
+      <summary>Como verificar manualmente (sem confiar neste site)</summary>
+      <ol>
+        <li>Baixe <code>https://&lt;site&gt;/.well-known/assinatura.json</code> e <code>assinatura.arquivos.json</code>.</li>
+        <li>Confira o fingerprint: <code>SHA256</code> em base64 do SHA-256 da chave publica crua (32 bytes) de <code>autor.chavePublica</code>.</li>
+        <li>Reconstrua o input: <code>"assinatura/v1\0"</code> + JCS (RFC 8785) do manifest sem o campo <code>assinatura</code>.</li>
+        <li>Valide a assinatura Ed25519 com a chave publica usando OpenSSL:
+          <code>openssl pkeyutl -verify -rawin -pubin -inkey chave.pem -in input.bin -sigfile assinatura.bin</code>.
+        </li>
+        <li>Recalcule o hash dos arquivos listados (SHA-256 por arquivo; hash raiz = SHA-256 de JCS do array ordenado por <code>caminho</code>).</li>
+        <li>Ancore a chave: busque <code>&lt;autor.site&gt;/.well-known/assina-identidade.json</code> e confirme o mesmo fingerprint em <b>2 provedores independentes</b> (ou DNS <code>TXT _assina.&lt;dominio&gt;</code> + HTTPS do dominio proprio).</li>
+      </ol>
+      <p>Detalhes completos: <code>spec/assinatura-v1.md</code> e <code>docs/verificacao-manual.md</code> no repositorio do kit.</p>
+    </details>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
