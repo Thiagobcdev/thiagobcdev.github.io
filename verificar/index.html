@@ -4,15 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Verificador assina — assinatura/v1</title>
+  <meta name="description" content="Verificador publico assina: confira em segundos se um site ou sistema foi criado e selado pelo autor, sem instalar nada.">
+  <title>Verificador assina — confira a autoria de um sistema</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main>
     <header>
       <h1>Verificador <code>assina</code></h1>
-      <p class="muted">Confere manifest <code>assinatura/v1</code>, assinatura Ed25519 (WebCrypto), hash do conteudo e ancoras de identidade (HTTPS/Git e DNS via DoH).</p>
+      <p class="lead">Confira em segundos se um site ou sistema foi criado e selado pelo autor — sem instalar nada e sem confiar neste site.</p>
+      <p class="links"><a href="../como-verificar/">Como verificar (guia em 3 passos)</a> · <a href="../">Identidade do autor</a></p>
     </header>
+
+    <ol class="steps" aria-label="Como verificar em 3 passos">
+      <li><strong>Cole o endereço</strong> do site (ex.: <code>https://thiagobcdev.github.io/assina-piloto/</code>).</li>
+      <li><strong>Clique em Verificar</strong>. O navegador baixa o selo e confere a assinatura criptográfica.</li>
+      <li><strong>Veja o status:</strong> <span class="badge ok">VÁLIDO</span> significa que a assinatura e o conteúdo conferem; <span class="badge bad">ADULTERADO</span> indica que o conteúdo mudou depois do selo.</li>
+    </ol>
+
+    <p id="hint" class="hint" hidden></p>
 
     <form id="form" autocomplete="off">
       <label for="url">URL do site ou do manifest</label>
@@ -41,8 +51,12 @@
         <li>Recalcule o hash dos arquivos listados (SHA-256 por arquivo; hash raiz = SHA-256 de JCS do array ordenado por <code>caminho</code>).</li>
         <li>Ancore a chave: busque <code>&lt;autor.site&gt;/.well-known/assina-identidade.json</code> e confirme o mesmo fingerprint em <b>2 provedores independentes</b> (ou DNS <code>TXT _assina.&lt;dominio&gt;</code> + HTTPS do dominio proprio).</li>
       </ol>
-      <p>Detalhes completos: <code>spec/assinatura-v1.md</code> e <code>docs/verificacao-manual.md</code> no repositorio do kit.</p>
+      <p>Guia em 3 passos: <a href="../como-verificar/">/como-verificar/</a>. Detalhes completos: <code>spec/assinatura-v1.md</code> e <code>docs/verificacao-manual.md</code> no repositorio do kit.</p>
     </details>
+
+    <footer class="note">
+      <p>O selo prova que aquele estado do sistema foi assinado pelo autor na data do selo (chave Ed25519 ancorada em fontes públicas independentes). Ele nao substitui contrato, registro ou prova de origem histórica.</p>
+    </footer>
   </main>
   <script type="module" src="./app.js"></script>
 </body>

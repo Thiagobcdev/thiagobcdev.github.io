@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Identidade publica assina de Thiago Barreto Clemente: chaves, ancoras e projetos publicados.">
   <title>Thiago Barreto Clemente — identidade assina</title>
   <style>
     :root { color-scheme: light dark; --bg: #ffffff; --fg: #111111; --muted: #555555; --line: #dddddd; --code: #f2f2f2; --link: #1f6feb; }
@@ -16,12 +17,14 @@
     table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 0.75rem 0 1.5rem; }
     th, td { border: 1px solid var(--line); padding: 0.45rem; text-align: left; vertical-align: top; }
     .muted { color: var(--muted); }
+    .links { font-size: 0.95rem; }
   </style>
 </head>
 <body>
   <h1>Thiago Barreto Clemente</h1>
   <p class="muted">Identidade <code>assinatura/v1</code> &middot; <code>thiagobcdev</code></p>
   <p>Site: <a href="https://thiagobcdev.github.io">https://thiagobcdev.github.io</a><br>E-mail: thiagobcdev@gmail.com</p>
+  <p class="links"><a href="/verificar/">Abrir o verificador publico</a> &middot; <a href="/como-verificar/">Como verificar (guia em 3 passos)</a></p>
   <h2>Chaves</h2>
   <table>
     <thead><tr><th>id</th><th>status</th><th>fingerprint</th><th>criada em</th></tr></thead>
@@ -36,20 +39,23 @@
   </table>
   <h2>Ancoras</h2>
   <ul><li><code>github-pages</code> &middot; <strong>github</strong> (https): <code>https://thiagobcdev.github.io/.well-known/assina-identidade.json</code> &middot; publicada em 2026-12-17T15:28:40.095Z</li><li><code>gitlab-pages</code> &middot; <strong>gitlab</strong> (https): <code>https://thiagobcdev.gitlab.io/.well-known/assina-identidade.json</code> &middot; publicada em 2026-12-17T15:28:39.229Z</li></ul>
-  <h2>Projetos</h2>
+  <h2>Projetos publicos</h2>
   <table>
-    <thead><tr><th>ID</th><th>Projeto</th><th>Tipos</th><th>Status</th></tr></thead>
+    <thead><tr><th>ID</th><th>Projeto</th><th>Tipos</th><th>Status</th><th>Conferir</th></tr></thead>
     <tbody>
 <tr>
       <td><code>TC-2026-0001</code></td>
       <td><a href="https://thiagobcdev.github.io/assina-piloto/">Piloto assina</a></td>
       <td>web</td>
       <td>ativo</td>
+      <td><a href="/verificar/?url=https%3A%2F%2Fthiagobcdev.github.io%2Fassina-piloto%2F">Verificar selo</a></td>
     </tr>
     </tbody>
   </table>
   <h2>Verificacao</h2>
-  <p>Este site publica a identidade em <code>/.well-known/assina-identidade.json</code>.
+  <p>Qualquer pessoa pode conferir um projeto publicado em <a href="/verificar/">/verificar/</a> ou seguir o guia em 3 passos em <a href="/como-verificar/">/como-verificar/</a>.
+  Projetos privados nao aparecem nesta pagina; sao entregues como pacote <code>.assina</code> junto com o artefato.</p>
+  <p>Este site publica a identidade em <code>/.well-known/assina-identidade.json</code> e a lista de projetos publicos em <code>/projetos-publicos.json</code>.
   A chave publica acima deve ter o mesmo fingerprint em pelo menos dois provedores independentes
   (ou em DNS <code>TXT _assina.&lt;dominio&gt;</code> + HTTPS do dominio proprio).
   A especificacao, os vetores de teste e a verificacao manual estao no projeto do kit <code>assina</code>.</p>

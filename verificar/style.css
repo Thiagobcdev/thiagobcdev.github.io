@@ -49,6 +49,31 @@ main {
 h1 {
   margin-bottom: 0.25rem;
 }
+.lead {
+  font-size: 1.05rem;
+  margin: 0.25rem 0 0.5rem;
+}
+.links {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.92rem;
+}
+.steps {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1rem 1rem 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+.steps li {
+  margin: 0.35rem 0;
+}
+.hint {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+}
 code {
   background: var(--code);
   padding: 0.1rem 0.3rem;
@@ -124,6 +149,10 @@ button:disabled {
   border-radius: 8px;
   background: var(--card);
 }
+.summary {
+  margin: 0.5rem 0 0.75rem;
+  font-weight: 500;
+}
 .badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;
@@ -193,4 +222,17 @@ pre {
   border-radius: 6px;
   overflow: auto;
   font-size: 0.78rem;
+}
+.note {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  dl {
+    grid-template-columns: 1fr;
+  }
+  dt {
+    margin-top: 0.5rem;
+  }
 }

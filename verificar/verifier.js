@@ -1,5 +1,49 @@
 /* Verificador publico assina/v1 — logica portavel (WebCrypto + fetch), sem dependencias Node. */
 export const SPEC_VERSION = "assinatura/v1";
+function normalizeHttpUrl(value) {
+    try {
+        const parsed = new URL(value);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+            return undefined;
+        }
+        return parsed.toString();
+    }
+    catch {
+        return undefined;
+    }
+}
+/**
+ * Resolve `?url=` e `?id=` da pagina publica do verificador.
+ * `?id=` usa a lista de projetos publicos (`projetos-publicos.json`) para achar a URL.
+ */
+export function resolveVerifierTarget(search, publicProjects = []) {
+    const raw = search.startsWith("?") ? search.slice(1) : search;
+    const params = new URLSearchParams(raw);
+    const id = (params.get("id") ?? "").trim();
+    const rawUrl = (params.get("url") ?? "").trim();
+    if (rawUrl !== "") {
+        const normalized = normalizeHttpUrl(rawUrl);
+        if (!normalized) {
+            return { message: "O parametro url da pagina nao e uma URL http(s) valida." };
+        }
+        return id ? { url: rawUrl, id } : { url: rawUrl };
+    }
+    if (id !== "") {
+        const projects = Array.isArray(publicProjects) ? publicProjects : [];
+        const match = projects.find((item) => isRecord(item) && item.id === id);
+        if (match && typeof match.url === "string" && match.url.trim() !== "") {
+            const normalized = normalizeHttpUrl(match.url.trim());
+            if (normalized) {
+                return { url: match.url.trim(), id };
+            }
+        }
+        return {
+            id,
+            message: `Projeto ${id}: informe a URL do site abaixo para verificar. O ID sozinho nao traz a URL quando o projeto nao esta na lista publica.`,
+        };
+    }
+    return {};
+}
 const BASE64_RE = /^[A-Za-z0-9+/]*={0,2}$/;
 // ---------- JCS (RFC 8785) ----------
 export function canonicalizeJcs(value) {

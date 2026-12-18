@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Como verificar em 3 passos se um sistema foi criado e selado por Thiago Barreto Clemente (selo assina).">
+  <title>Como verificar — selo assina · Thiago Barreto Clemente</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --card: #f9fafb;
+      --code: #f3f4f6;
+      --accent: #0b5fff;
+      --accent-soft: #e8f0ff;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --bad: #991b1b;
+      --bad-bg: #fee2e2;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --fg: #e5e7eb;
+        --muted: #9ca3af;
+        --line: #374151;
+        --card: #111827;
+        --code: #1f2937;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+        --ok: #86efac;
+        --ok-bg: #052e16;
+        --bad: #fca5a5;
+        --bad-bg: #450a0a;
+        --warn: #fcd34d;
+        --warn-bg: #451a03;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.1rem 3rem; }
+    header.hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--line);
+    }
+    h1 { margin: 0 0 0.35rem; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.2; }
+    .lead { margin: 0; color: var(--muted); font-size: 1.03rem; }
+    .qr { text-align: center; }
+    .qr img { width: 132px; height: 132px; display: block; background: #fff; padding: 6px; border-radius: 10px; border: 1px solid var(--line); }
+    .qr span { display: block; margin-top: 0.3rem; font-size: 0.72rem; color: var(--muted); max-width: 150px; }
+    .urlbar {
+      margin: 1.25rem 0 1.5rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 650;
+      font-size: 0.92rem;
+    }
+    @media (prefers-color-scheme: dark) { .btn { color: #08101f; } }
+    h2 { margin: 1.5rem 0 0.65rem; font-size: 1.28rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; list-style: none; padding: 0; margin: 0.75rem 0 1.25rem; counter-reset: step; }
+    .steps li {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 1rem 0.95rem 0.95rem;
+      position: relative;
+      break-inside: avoid;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: -0.75rem;
+      left: 0.85rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+    @media (prefers-color-scheme: dark) { .steps li::before { color: #08101f; } }
+    .steps h3 { margin: 0.35rem 0 0.3rem; font-size: 1rem; }
+    .steps p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .steps strong { color: var(--fg); }
+    .example {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      background: var(--card);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      align-items: center;
+      margin: 0.65rem 0 1rem;
+    }
+    .pill { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.02em; }
+    .pill.ok { color: var(--ok); background: var(--ok-bg); }
+    .pill.bad { color: var(--bad); background: var(--bad-bg); }
+    .pill.warn { color: var(--warn); background: var(--warn-bg); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .card { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 0.85rem 1rem; break-inside: avoid; }
+    .card h3 { margin: 0 0 0.35rem; font-size: 0.98rem; }
+    .card ul, .card p { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--muted); }
+    .card ul { padding-left: 1.15rem; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { background: var(--code); padding: 0.08rem 0.3rem; border-radius: 4px; word-break: break-word; }
+    pre { background: var(--code); padding: 0.7rem 0.85rem; border-radius: 8px; overflow-x: auto; font-size: 0.78rem; line-height: 1.45; margin: 0.45rem 0 0; }
+    .urlbar code { font-size: 0.95rem; background: var(--code); padding: 0.15rem 0.35rem; border-radius: 5px; }
+    details.tech { margin-top: 1.35rem; border: 1px solid var(--line); border-radius: 12px; padding: 0.75rem 1rem; background: var(--card); break-inside: avoid; }
+    details.tech summary { cursor: pointer; font-weight: 700; }
+    details.tech h3 { margin: 0.9rem 0 0.25rem; font-size: 0.95rem; }
+    details.tech p { margin: 0.25rem 0; font-size: 0.87rem; color: var(--muted); }
+    .note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--muted); }
+    .links a { color: var(--accent); }
+    footer { margin-top: 1.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+    @media (max-width: 760px) {
+      header.hero { grid-template-columns: 1fr; }
+      .qr { justify-self: start; text-align: left; }
+      .steps { grid-template-columns: 1fr; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; color: #111; }
+      main { max-width: none; padding: 0; }
+      .btn { color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .steps, .card, details.tech { break-inside: avoid; }
+      details.tech { page-break-inside: avoid; }
+      details.tech:not([open]) > *:not(summary) { display: block; }
+      .qr img { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <h1>Como verificar que este sistema foi feito por Thiago Barreto Clemente</h1>
+        <p class="lead">Todo sistema assinado com o selo <strong>assina</strong> (<code>assinatura/v1</code>) traz um ID de projeto (ex.: <code>TC-2026-0001</code>) e uma assinatura digital <strong>Ed25519</strong> ligada à identidade pública do autor. Você pode conferir isso em menos de 2 minutos, sem instalar nada.</p>
+      </div>
+      <div class="qr">
+        <img src="./qr-verificador.svg" alt="QR code para abrir o verificador público assina">
+        <span>Aponte a câmera para abrir o verificador</span>
+      </div>
+    </header>
+
+    <div class="urlbar">
+      <div><strong>Verificador público:</strong> <code>https://thiagobcdev.gitlab.io/verificar/</code></div>
+      <a class="btn" href="https://thiagobcdev.gitlab.io/verificar/">Abrir o verificador</a>
+    </div>
+
+    <h2>Verifique em 3 passos</h2>
+    <ol class="steps">
+      <li>
+        <h3>Encontre o selo</h3>
+        <p>No rodapé do site, no README do projeto ou no badge procure o crédito <strong>“Desenvolvido por Thiago Barreto Clemente”</strong> com um ID <code>TC-AAAA-NNNN</code> e um link <strong>“Verificar assinatura”</strong>.</p>
+      </li>
+      <li>
+        <h3>Abra o verificador</h3>
+        <p>Clique no link do selo ou abra <strong>thiagobcdev.gitlab.io/verificar</strong> e informe o endereço do sistema (ex.: <code>https://thiagobcdev.github.io/assina-piloto/</code>). Em seguida clique em <strong>Verificar</strong>.</p>
+      </li>
+      <li>
+        <h3>Confira o resultado</h3>
+        <p>O status deve ser <span class="pill ok">VÁLIDO</span> e mostrar o autor, o ID, a versão, a data do selo, o hash do conteúdo e as âncoras independentes (GitHub e GitLab). Se aparecer <span class="pill bad">ADULTERADO</span>, o conteúdo mudou depois do selo.</p>
+      </li>
+    </ol>
+
+    <div class="example">
+      <span><strong>Exemplo público:</strong> <code>https://thiagobcdev.github.io/assina-piloto/</code></span>
+      <span class="pill ok">VÁLIDO</span>
+      <span><strong>ID:</strong> <code>TC-2026-0001</code></span>
+      <span><strong>Autor:</strong> Thiago Barreto Clemente (<code>thiagobcdev</code>)</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>O que cada status significa</h3>
+        <ul>
+          <li><span class="pill ok">VÁLIDO</span> — assinatura, conteúdo e pelo menos 2 âncoras independentes conferem.</li>
+          <li><span class="pill bad">ADULTERADO</span> — o conteúdo publicado não corresponde ao hash selado.</li>
+          <li><span class="pill bad">INVÁLIDO</span> — assinatura ou manifest não conferem.</li>
+          <li><span class="pill warn">CONFLITO</span> — as âncoras públicas de identidade discordam entre si.</li>
+          <li><span class="pill warn">ÂNCORA ÚNICA</span> — só uma fonte confirmou a chave (não é confiável pelo padrão).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>O selo prova o quê?</h3>
+        <ul>
+          <li><strong>Prova:</strong> que aquele estado do sistema (hash dos arquivos) foi selado pelo autor com a chave privada correspondente à chave pública ancorada no GitHub e no GitLab, na data do selo.</li>
+          <li><strong>Não prova:</strong> origem histórica desde o primeiro dia, titularidade legal ou contrato. O selo complementa commits e registros formais (ex.: INPI), não os substitui.</li>
+          <li><strong>Projeto privado:</strong> não tem <code>.well-known</code> público; quem recebe o sistema recebe o pacote <code>.assina</code> junto com o artefato e confere offline com a mesma chave.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="tech" open>
+      <summary>Para pessoas técnicas — verificação independente (sem o kit, sem confiar neste site)</summary>
+      <p>Requisitos: <code>curl</code>, <code>node</code> (>= 22), <code>openssl</code> 3.x e, se houver DNS próprio, <code>dig</code>. A especificação completa está em <code>spec/assinatura-v1.md</code> no kit.</p>
+      <h3>1. Baixar o manifest e a lista de arquivos do site</h3>
+      <pre>curl -sS -O https://thiagobcdev.github.io/assina-piloto/.well-known/assinatura.json
+curl -sS -O https://thiagobcdev.github.io/assina-piloto/.well-known/assinatura.arquivos.json</pre>
+      <h3>2. Conferir o fingerprint da chave pública</h3>
+      <pre>node -e "
+const crypto = require('crypto');
+const m = require('./assinatura.json');
+const fp = 'SHA256:' + crypto.createHash('sha256').update(Buffer.from(m.autor.chavePublica, 'base64')).digest('base64');
+console.log(fp === m.autor.chaveFingerprint ? 'fingerprint OK' : 'fingerprint DIVERGE');
+"</pre>
+      <h3>3. Validar a assinatura Ed25519 com OpenSSL</h3>
+      <p>Monte o SPKI PEM da chave, o input <code>"assinatura/v1\0" + JCS(manifest sem "assinatura")</code> e verifique:</p>
+      <pre># o script completo de canonicalizacao JCS + input.bin + chave.pem + assinatura.bin
+# esta em docs/verificacao-manual.md (secao 2.2) do kit assina
+openssl pkeyutl -verify -rawin -pubin -inkey chave.pem -in input.bin -sigfile assinatura.bin
+# esperado: Signature Verified Successfully</pre>
+      <h3>4. Conferir o hash do conteúdo e as âncoras de identidade</h3>
+      <pre># recalcule sha256 de cada arquivo listado em assinatura.arquivos.json,
+# ordene por caminho, serialize com JCS (RFC 8785) e compare o SHA-256 com conteudo.hash
+curl -sS https://thiagobcdev.github.io/.well-known/assina-identidade.json
+curl -sS https://thiagobcdev.gitlab.io/.well-known/assina-identidade.json
+dig +short TXT _assina.&lt;seu-dominio&gt;</pre>
+      <p>As duas identidades (provedores <code>github</code> e <code>gitlab</code>) devem ter o mesmo fingerprint da chave ativa; com domínio próprio, o TXT <code>v=assina1; id=...; fp=...; pub=...</code> deve concordar com o HTTPS. Mais comandos e o roteiro completo: <code>docs/verificacao-manual.md</code>.</p>
+    </details>
+
+    <p class="note links">Links úteis: <a href="https://thiagobcdev.gitlab.io/verificar/">Verificador (canônico)</a> · <a href="https://thiagobcdev.github.io/verificar/">Verificador alternativo (GitHub Pages)</a> · <a href="https://thiagobcdev.github.io/">Identidade e projetos públicos</a> · <a href="https://thiagobcdev.gitlab.io/">Identidade no GitLab Pages</a></p>
+
+    <footer>
+      Guia “Como verificar” — selo <code>assina</code> v1. Documento informativo; para projetos privados, use o pacote <code>.assina</code> entregue junto com o artefato.
+    </footer>
+  </main>
+</body>
+</html>

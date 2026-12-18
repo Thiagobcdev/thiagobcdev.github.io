@@ -1,0 +1,15 @@
+{
+  "spec": "assina-ledger-publico/v1",
+  "projetos": [
+    {
+      "id": "TC-2026-0001",
+      "slug": "assina-piloto",
+      "nome": "Piloto assina",
+      "tipos": [
+        "web"
+      ],
+      "status": "ativo",
+      "url": "https://thiagobcdev.github.io/assina-piloto/"
+    }
+  ]
+}
